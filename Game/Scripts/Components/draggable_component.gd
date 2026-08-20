@@ -1,0 +1,24 @@
+class_name DraggableComponent extends Node2D
+
+@export var parent_node: Node2D
+@export var texture: Node2D
+
+@export var interactable: bool = true
+var draggable: bool = false
+var offset: Vector2
+
+func _process(_delta: float) -> void:
+	if interactable == true and Input.is_action_pressed("left_click") and draggable == true:
+		parent_node.position = get_global_mouse_position()# - offset
+		parent_node.set_collision_layer_value(4, false)
+
+func _on_box_mouse_entered() -> void:
+	draggable = true
+	offset = get_global_mouse_position() - parent_node.global_position
+	texture.self_modulate = Color(1.353, 1.353, 1.353)
+
+func _on_box_mouse_exited() -> void:
+	draggable = false
+	#interactable = false
+	parent_node.set_collision_layer_value(4, true)
+	texture.self_modulate = Color(1.0, 1.0, 1.0)

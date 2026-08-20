@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://d4b5nn8orlt37"]
+
+[ext_resource type="Texture2D" uid="uid://d1xr47xl70tr7" path="res://Files/Sprites/Tiles/Default/block_coin_active.png" id="1_3jm1f"]
+[ext_resource type="Texture2D" uid="uid://rlg4co13wx3v" path="res://Files/Sprites/Tiles/Default/block_empty.png" id="2_r4x24"]
+[ext_resource type="Script" uid="uid://itt0wolbmgmq" path="res://Game/Scripts/Components/spawn_coin_comp.gd" id="3_r4x24"]
+[ext_resource type="PackedScene" uid="uid://ydra6vyrf6t7" path="res://Game/Scenes/Coin.tscn" id="4_agc5h"]
+[ext_resource type="Script" uid="uid://c1qneku5af384" path="res://Game/Scripts/Components/box_sprite_comp.gd" id="4_d76ie"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d76ie"]
+atlas = ExtResource("1_3jm1f")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agc5h"]
+atlas = ExtResource("2_r4x24")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d76ie")
+}],
+"loop": 0,
+"name": &"CoinInside",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agc5h")
+}],
+"loop": 0,
+"name": &"EmptyBox",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i51gy"]
+size = Vector2(64, 4)
+
+[node name="CoinBox" type="RigidBody2D" unique_id=455482392]
+collision_layer = 4
+collision_mask = 0
+lock_rotation = true
+freeze = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1703169191]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"CoinInside"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=454757435]
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="Components" type="Node2D" parent="." unique_id=2120035470]
+
+[node name="SpawnCoinComp" type="Node2D" parent="Components" unique_id=1205492006 node_paths=PackedStringArray("root", "spawn_marker", "sprite_component")]
+script = ExtResource("3_r4x24")
+root = NodePath("../..")
+spawn_marker = NodePath("CoinMarker")
+item_scene = ExtResource("4_agc5h")
+sprite_component = NodePath("../BoxSpriteComp")
+
+[node name="CoinMarker" type="Marker2D" parent="Components/SpawnCoinComp" unique_id=780230963]
+position = Vector2(0, -64)
+
+[node name="BoxSpriteComp" type="Node2D" parent="Components" unique_id=1417988430 node_paths=PackedStringArray("root", "sprite")]
+script = ExtResource("4_d76ie")
+root = NodePath("../..")
+sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=171649009]
+
+[node name="ActivateItemBoxArea" type="Area2D" parent="." unique_id=1163174523]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivateItemBoxArea" unique_id=78008330]
+position = Vector2(0, 34)
+shape = SubResource("RectangleShape2D_i51gy")
+
+[connection signal="body_entered" from="ActivateItemBoxArea" to="Components/SpawnCoinComp" method="spawn_coin"]

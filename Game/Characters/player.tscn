@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://ck2itvdcgs1m5"]
+
+[ext_resource type="Script" uid="uid://cwju36afa0dwe" path="res://Game/Scripts/player_2.0.gd" id="1_jvct1"]
+[ext_resource type="Texture2D" uid="uid://dlbwmf0h3j5dr" path="res://Files/Sprites/Characters/Default/character_purple_front.png" id="2_2vyyk"]
+[ext_resource type="Texture2D" uid="uid://ciwfqck25nx02" path="res://Files/Sprites/Characters/Default/character_purple_hit.png" id="2_8k4rx"]
+[ext_resource type="Texture2D" uid="uid://dh8nt4psaib0a" path="res://Files/Sprites/Characters/Default/character_purple_jump.png" id="3_dxfhw"]
+[ext_resource type="Texture2D" uid="uid://031nwjw1s801" path="res://Files/Sprites/Characters/Default/character_purple_walk_b.png" id="4_e4xx2"]
+[ext_resource type="Texture2D" uid="uid://7c5nhngisiwk" path="res://Files/Sprites/Characters/Default/character_purple_walk_a.png" id="5_jvct1"]
+[ext_resource type="Script" uid="uid://chqs6fv54iyul" path="res://Game/Scripts/Components/sprite_comp.gd" id="7_e4xx2"]
+[ext_resource type="Script" uid="uid://bn3m701whf6rj" path="res://Game/Scripts/Components/find_interactables_comp.gd" id="8_jvct1"]
+[ext_resource type="Script" uid="uid://btgep7tpp0wpw" path="res://Game/Scripts/Components/Movement_Component.gd" id="9_8k4rx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5s5p"]
+atlas = ExtResource("2_8k4rx")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jvct1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5s5p")
+}],
+"loop": 1,
+"name": &"Hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2vyyk")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dxfhw")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_e4xx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jvct1")
+}],
+"loop": 1,
+"name": &"Move",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8k4rx"]
+radius = 40.0
+height = 96.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e4xx2"]
+radius = 48.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e4xx2"]
+radius = 248.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1355385065 node_paths=PackedStringArray("move_comp", "sprite_component")]
+collision_mask = 14
+script = ExtResource("1_jvct1")
+move_comp = NodePath("Components/Movement Comp")
+sprite_component = NodePath("Components/Sprite Comp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1928272880]
+unique_name_in_owner = true
+texture_filter = 2
+position = Vector2(0, -64)
+sprite_frames = SubResource("SpriteFrames_jvct1")
+animation = &"Hurt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=137648442]
+position = Vector2(0, -48)
+shape = SubResource("CapsuleShape2D_8k4rx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1614673671]
+position = Vector2(0, -40)
+zoom = Vector2(1.2, 1.2)
+
+[node name="Components" type="Node2D" parent="." unique_id=1597204787]
+
+[node name="Movement Comp" type="Node2D" parent="Components" unique_id=1347893060 node_paths=PackedStringArray("player")]
+script = ExtResource("9_8k4rx")
+player = NodePath("../..")
+
+[node name="Sprite Comp" type="Node2D" parent="Components" unique_id=2070181123 node_paths=PackedStringArray("player", "sprite")]
+script = ExtResource("7_e4xx2")
+player = NodePath("../..")
+sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Find Interactables Comp" type="Node2D" parent="Components" unique_id=801196241 node_paths=PackedStringArray("player", "find_interactables_area")]
+script = ExtResource("8_jvct1")
+player = NodePath("../..")
+find_interactables_area = NodePath("../../InteractiveArea")
+
+[node name="DeathArea" type="Area2D" parent="." unique_id=1919718385]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea" unique_id=2019496718]
+position = Vector2(0, -48)
+shape = SubResource("CapsuleShape2D_e4xx2")
+
+[node name="InteractiveArea" type="Area2D" parent="." unique_id=1938685969]
+visible = false
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractiveArea" unique_id=47983964]
+position = Vector2(0, -48)
+shape = SubResource("CircleShape2D_e4xx2")
+disabled = true
+
+[connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
+[connection signal="body_exited" from="DeathArea" to="." method="_on_death_area_body_exited"]
+[connection signal="body_entered" from="InteractiveArea" to="Components/Find Interactables Comp" method="_on_interactive_area_body_entered"]
+[connection signal="body_exited" from="InteractiveArea" to="Components/Find Interactables Comp" method="_on_interactive_area_body_exited"]

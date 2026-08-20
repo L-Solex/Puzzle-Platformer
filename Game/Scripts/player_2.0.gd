@@ -1,0 +1,43 @@
+extends CharacterBody2D
+
+@export var move_comp: movement_component
+@export var sprite_component: sprite_comp
+
+var player_health: int
+var can_take_dmg: bool = true
+
+func _ready() -> void:
+	player_health = GlobalSignals.player_health
+	pass
+
+func _physics_process(delta: float) -> void:
+	#input_dir = Input.get_vector("move_left", "move_right", "jump", "crouch").normalized()
+	move_comp.detect_movement(delta)
+	sprite_component.set_sprite()
+	
+	if not is_on_floor():
+		velocity += get_gravity() * delta #* 3
+	
+	move_and_slide()
+
+func die():
+	print("The Player has died")
+	#queue_free()
+	get_tree().reload_current_scene.call_deferred()
+
+func take_damage(dmg_amt: int):
+	player_health -= dmg_amt
+	
+	if player_health <= 0:
+		die()
+	
+func _on_death_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Enemy") and can_take_dmg == true:
+		can_take_dmg = false
+		take_damage(1)
+		GlobalSignals.decrease_health.emit()
+
+
+func _on_death_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("Enemy") and can_take_dmg == false:
+		can_take_dmg = true

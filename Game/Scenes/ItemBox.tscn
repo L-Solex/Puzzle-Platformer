@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cppd6pm7vmj32"]
+
+[ext_resource type="Texture2D" uid="uid://vfk61k0qydbg" path="res://Files/Sprites/Tiles/Default/block_exclamation_active.png" id="1_csjiy"]
+[ext_resource type="Texture2D" uid="uid://rlg4co13wx3v" path="res://Files/Sprites/Tiles/Default/block_empty.png" id="2_xh4sd"]
+[ext_resource type="Script" uid="uid://7d6ygy4vxpe0" path="res://Game/Scripts/Components/item_sprite_component.gd" id="3_anbvc"]
+[ext_resource type="Script" uid="uid://dmxeeden6iuib" path="res://Game/Scripts/Components/spawn_item_component.gd" id="3_d5pab"]
+[ext_resource type="PackedScene" uid="uid://30ywjg0ueoub" path="res://Game/Scenes/box.tscn" id="4_lqflk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xh4sd"]
+atlas = ExtResource("1_csjiy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anbvc"]
+atlas = ExtResource("2_xh4sd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xh4sd")
+}],
+"loop": 0,
+"name": &"ContainsItem",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anbvc")
+}],
+"loop": 0,
+"name": &"EmptyBox",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anbvc"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(64, 4)
+
+[node name="ItemBox" type="RigidBody2D" unique_id=16580660]
+collision_layer = 4
+collision_mask = 0
+lock_rotation = true
+freeze = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1374118210]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"ContainsItem"
+autoplay = "ContainsItem"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2012430349]
+shape = SubResource("RectangleShape2D_anbvc")
+
+[node name="Components" type="Node2D" parent="." unique_id=594453052]
+
+[node name="SpawnItemComponent" type="Node2D" parent="Components" unique_id=1994923687 node_paths=PackedStringArray("root", "spawn_marker", "sprite_component")]
+script = ExtResource("3_d5pab")
+root = NodePath("../..")
+spawn_marker = NodePath("ItemSpawnMarker")
+item_scene = ExtResource("4_lqflk")
+sprite_component = NodePath("../ItemSpriteComponent")
+
+[node name="ItemSpawnMarker" type="Marker2D" parent="Components/SpawnItemComponent" unique_id=1614260747]
+unique_name_in_owner = true
+position = Vector2(0, -64)
+
+[node name="ItemSpriteComponent" type="Node2D" parent="Components" unique_id=1398702170 node_paths=PackedStringArray("root", "sprite")]
+script = ExtResource("3_anbvc")
+root = NodePath("../..")
+sprite = NodePath("../../AnimatedSprite2D")
+starting_sprite_name = "ContainsItem"
+other_sprite_name = "EmptyBox"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=507736868]
+
+[node name="ActivateItemBoxArea" type="Area2D" parent="." unique_id=78043701]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivateItemBoxArea" unique_id=1087472800]
+position = Vector2(0, 34)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[connection signal="body_entered" from="ActivateItemBoxArea" to="Components/SpawnItemComponent" method="_on_activate_item_scene_box_area_body_entered"]

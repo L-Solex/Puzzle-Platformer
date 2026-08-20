@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ydra6vyrf6t7"]
+
+[ext_resource type="Script" uid="uid://x5wcf18xbxy5" path="res://Game/Scripts/coin.gd" id="1_hqj6l"]
+[ext_resource type="Texture2D" uid="uid://dd3j4ri3e0ony" path="res://Files/Sprites/Tiles/Default/coin_gold.png" id="1_onfle"]
+[ext_resource type="Texture2D" uid="uid://cvwprd2hxdbrx" path="res://Files/Sprites/Tiles/Default/coin_gold_side.png" id="2_hqj6l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2l4pi"]
+atlas = ExtResource("1_onfle")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2tqa"]
+atlas = ExtResource("2_hqj6l")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2l4pi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2tqa")
+}],
+"loop": 1,
+"name": &"Coin",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 24.0
+
+[node name="Coin" type="Node2D" unique_id=388784511]
+script = ExtResource("1_hqj6l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=500702367]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"Coin"
+autoplay = "Coin"
+frame_progress = 0.75699323
+
+[node name="CollectionArea" type="Area2D" parent="." unique_id=1754004136]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea" unique_id=397927997]
+shape = SubResource("CircleShape2D_bhunq")
+
+[connection signal="body_entered" from="CollectionArea" to="." method="collect_coin"]

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c06lvgpmmu617" path="res://Game/Scenes/Button.tscn" id="8_5bmly"]
 [ext_resource type="PackedScene" uid="uid://dyyu3xt071spx" path="res://Game/Scenes/Boxes/JBox.tscn" id="9_b8adl"]
 [ext_resource type="PackedScene" uid="uid://diu3c5eerdeky" path="res://Game/Scenes/CheckpointFlag.tscn" id="10_0we2k"]
+[ext_resource type="PackedScene" uid="uid://ydra6vyrf6t7" path="res://Game/Scenes/Coin.tscn" id="11_5b740"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -603,5 +604,8 @@ position = Vector2(2660, 485)
 
 [node name="CheckpointFlag" parent="." unique_id=1365089801 instance=ExtResource("10_0we2k")]
 position = Vector2(3412, 533)
+
+[node name="Coin" parent="." unique_id=388784511 instance=ExtResource("11_5b740")]
+position = Vector2(1312, 480)
 
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]

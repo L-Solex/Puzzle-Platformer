@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://diu3c5eerdeky"]
+
+[ext_resource type="Texture2D" uid="uid://ds2thoa67wc87" path="res://Files/Sprites/Tiles/Default/flag_green_b.png" id="1_h1i36"]
+[ext_resource type="Texture2D" uid="uid://wb5lt7fioie0" path="res://Files/Sprites/Tiles/Default/flag_green_a.png" id="2_w2w28"]
+[ext_resource type="Texture2D" uid="uid://b27x336eo86a0" path="res://Files/Sprites/Tiles/Default/flag_red_b.png" id="3_atcfe"]
+[ext_resource type="Texture2D" uid="uid://qyjvk7cu3qyt" path="res://Files/Sprites/Tiles/Default/flag_red_a.png" id="4_jad3c"]
+[ext_resource type="Script" uid="uid://7d6ygy4vxpe0" path="res://Game/Scripts/Components/item_sprite_component.gd" id="5_w2w28"]
+[ext_resource type="Script" uid="uid://dgwoeepptpwia" path="res://Game/Scripts/checkpoint_component.gd" id="6_atcfe"]
+[ext_resource type="Texture2D" uid="uid://dewnrrqhbhrom" path="res://Files/Sprites/Tiles/Default/flag_off.png" id="7_jad3c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mc6o4"]
+atlas = ExtResource("1_h1i36")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pbmx"]
+atlas = ExtResource("2_w2w28")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_883xx"]
+atlas = ExtResource("3_atcfe")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uytv"]
+atlas = ExtResource("4_jad3c")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mc6o4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pbmx")
+}],
+"loop": 1,
+"name": &"CheckpointAfter",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_883xx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3uytv")
+}],
+"loop": 1,
+"name": &"CheckpointBefore",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(64, 128)
+
+[node name="CheckpointFlag" type="Node2D" unique_id=1365089801]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1494631514]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"CheckpointBefore"
+autoplay = "CheckpointBefore"
+frame_progress = 0.28861305
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=494805185]
+position = Vector2(0, 64)
+rotation = -3.1415925
+texture = ExtResource("7_jad3c")
+flip_h = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=711937022]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1933053690]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="Components" type="Node2D" parent="." unique_id=17433328]
+
+[node name="item_sprite_component" type="Node2D" parent="Components" unique_id=2031252721 node_paths=PackedStringArray("root", "sprite")]
+script = ExtResource("5_w2w28")
+root = NodePath("../..")
+sprite = NodePath("../../AnimatedSprite2D")
+starting_sprite_name = "CheckpointBefore"
+other_sprite_name = "CheckpointAfter"
+metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
+
+[node name="CheckpointComponent" type="Node2D" parent="Components" unique_id=458709053 node_paths=PackedStringArray("sprite", "checkpoint_spawn", "item_sprite")]
+script = ExtResource("6_atcfe")
+sprite = NodePath("../../AnimatedSprite2D")
+checkpoint_spawn = NodePath("../../CheckpointMarker")
+item_sprite = NodePath("../item_sprite_component")
+
+[node name="CheckpointMarker" type="Marker2D" parent="." unique_id=1979081972]
+position = Vector2(0, -32)
+
+[connection signal="body_entered" from="Area2D" to="Components/CheckpointComponent" method="activate_checkpoint"]

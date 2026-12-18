@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://30ywjg0ueoub"]
 
-[ext_resource type="Texture2D" uid="uid://bwsfbd1unhd1l" path="res://Files/Sprites/Tiles/Default/block_plank.png" id="1_umoyp"]
-[ext_resource type="Script" uid="uid://cqv0ylxsfekvm" path="res://Game/Scripts/Components/draggable_component.gd" id="2_mix3s"]
+[ext_resource type="Texture2D" uid="uid://bwsfbd1unhd1l" path="res://Files/Sprites/Tiles/Default/block_plank.png" id="1_fna86"]
+[ext_resource type="Script" uid="uid://cqv0ylxsfekvm" path="res://Game/Scripts/Components/draggable_component.gd" id="2_o40hd"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mix3s"]
 
@@ -20,7 +20,7 @@ gravity_scale = 0.5
 lock_rotation = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1572515967]
-texture = ExtResource("1_umoyp")
+texture = ExtResource("1_fna86")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=314527700]
 shape = SubResource("RectangleShape2D_mix3s")
@@ -28,14 +28,14 @@ shape = SubResource("RectangleShape2D_mix3s")
 [node name="Components" type="Node2D" parent="." unique_id=1182223299]
 
 [node name="Draggable_Component" type="Node2D" parent="Components" unique_id=1713919189 node_paths=PackedStringArray("parent_node", "texture")]
-script = ExtResource("2_mix3s")
+script = ExtResource("2_o40hd")
 parent_node = NodePath("../..")
-texture = NodePath("../../Sprite2D")
+texture = [NodePath("../../Sprite2D")]
 
-[node name="DraggableArea" type="Area2D" parent="." unique_id=560950562]
+[node name="DraggableArea" type="Area2D" parent="Components/Draggable_Component" unique_id=560950562]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DraggableArea" unique_id=206110136]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/Draggable_Component/DraggableArea" unique_id=206110136]
 shape = SubResource("RectangleShape2D_bhunq")
 
-[connection signal="mouse_entered" from="DraggableArea" to="Components/Draggable_Component" method="_on_box_mouse_entered"]
-[connection signal="mouse_exited" from="DraggableArea" to="Components/Draggable_Component" method="_on_box_mouse_exited"]
+[connection signal="mouse_entered" from="Components/Draggable_Component/DraggableArea" to="Components/Draggable_Component" method="_on_box_mouse_entered"]
+[connection signal="mouse_exited" from="Components/Draggable_Component/DraggableArea" to="Components/Draggable_Component" method="_on_box_mouse_exited"]

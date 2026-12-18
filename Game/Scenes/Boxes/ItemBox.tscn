@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://rlg4co13wx3v" path="res://Files/Sprites/Tiles/Default/block_empty.png" id="2_xh4sd"]
 [ext_resource type="Script" uid="uid://7d6ygy4vxpe0" path="res://Game/Scripts/Components/item_sprite_component.gd" id="3_anbvc"]
 [ext_resource type="Script" uid="uid://dmxeeden6iuib" path="res://Game/Scripts/Components/spawn_item_component.gd" id="3_d5pab"]
-[ext_resource type="PackedScene" uid="uid://30ywjg0ueoub" path="res://Game/Scenes/box.tscn" id="4_lqflk"]
+[ext_resource type="PackedScene" uid="uid://30ywjg0ueoub" path="res://Game/Scenes/Boxes/box.tscn" id="4_lqflk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xh4sd"]
 atlas = ExtResource("1_csjiy")

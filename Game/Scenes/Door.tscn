@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://jjpjkvxjh40n"]
+
+[ext_resource type="Texture2D" uid="uid://dbnedetnl52eb" path="res://Files/Sprites/Tiles/Default/door_closed_top.png" id="1_6me2w"]
+[ext_resource type="Texture2D" uid="uid://b3vndrov3xgno" path="res://Files/Sprites/Tiles/Default/door_open_top.png" id="2_82tpo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jx10"]
+atlas = ExtResource("1_6me2w")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6l6j"]
+atlas = ExtResource("2_82tpo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jx10")
+}],
+"loop": 0,
+"name": &"ClosedDoor",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6l6j")
+}],
+"loop": 0,
+"name": &"OpenDoor",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(100, 64)
+
+[node name="Door" type="Node2D" unique_id=292579204]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=84346246]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"ClosedDoor"
+autoplay = "ClosedDoor"
+
+[node name="EnterDoorArea" type="Area2D" parent="." unique_id=497080629]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterDoorArea" unique_id=1897709463]
+shape = SubResource("RectangleShape2D_bhunq")

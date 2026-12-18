@@ -74,15 +74,11 @@ unique_name_in_owner = true
 texture_filter = 2
 position = Vector2(0, -64)
 sprite_frames = SubResource("SpriteFrames_jvct1")
-animation = &"Hurt"
+animation = &"Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=137648442]
 position = Vector2(0, -48)
 shape = SubResource("CapsuleShape2D_8k4rx")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1614673671]
-position = Vector2(0, -40)
-zoom = Vector2(1.2, 1.2)
 
 [node name="Components" type="Node2D" parent="." unique_id=1597204787]
 
@@ -117,6 +113,18 @@ collision_mask = 8
 position = Vector2(0, -48)
 shape = SubResource("CircleShape2D_e4xx2")
 disabled = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1614673671]
+position = Vector2(0, -40)
+zoom = Vector2(1.2, 1.2)
+process_callback = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.0
+drag_right_margin = 0.0
+editor_draw_drag_margin = true
 
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
 [connection signal="body_exited" from="DeathArea" to="." method="_on_death_area_body_exited"]

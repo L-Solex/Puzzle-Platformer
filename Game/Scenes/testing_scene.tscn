@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://b3vqkf2y54eni" path="res://Game/Scripts/testing_scene.gd" id="1_bfgj4"]
 [ext_resource type="PackedScene" uid="uid://ck2itvdcgs1m5" path="res://Game/Characters/player.tscn" id="1_vr4qq"]
 [ext_resource type="Texture2D" uid="uid://b1yflfae3rgai" path="res://Files/Spritesheets/spritesheet-tiles-default.png" id="2_4yq3m"]
-[ext_resource type="PackedScene" uid="uid://30ywjg0ueoub" path="res://Game/Scenes/box.tscn" id="3_1rwmx"]
+[ext_resource type="PackedScene" uid="uid://30ywjg0ueoub" path="res://Game/Scenes/Boxes/box.tscn" id="3_1rwmx"]
 [ext_resource type="PackedScene" uid="uid://dv88s3t7sjfml" path="res://Game/Characters/enemy.tscn" id="4_7tyvm"]
-[ext_resource type="PackedScene" uid="uid://cppd6pm7vmj32" path="res://Game/Scenes/ItemBox.tscn" id="6_pigms"]
-[ext_resource type="PackedScene" uid="uid://d4b5nn8orlt37" path="res://Game/Scenes/CoinBox.tscn" id="7_y6wp5"]
+[ext_resource type="PackedScene" uid="uid://cppd6pm7vmj32" path="res://Game/Scenes/Boxes/ItemBox.tscn" id="6_pigms"]
+[ext_resource type="PackedScene" uid="uid://d4b5nn8orlt37" path="res://Game/Scenes/Boxes/CoinBox.tscn" id="7_y6wp5"]
 [ext_resource type="PackedScene" uid="uid://c06lvgpmmu617" path="res://Game/Scenes/Button.tscn" id="8_5bmly"]
+[ext_resource type="PackedScene" uid="uid://dyyu3xt071spx" path="res://Game/Scenes/Boxes/JBox.tscn" id="9_b8adl"]
+[ext_resource type="PackedScene" uid="uid://diu3c5eerdeky" path="res://Game/Scenes/CheckpointFlag.tscn" id="10_0we2k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -595,5 +597,11 @@ position = Vector2(1428, 293)
 
 [node name="Button" parent="." unique_id=2047819422 instance=ExtResource("8_5bmly")]
 position = Vector2(3188, 589)
+
+[node name="JBox" parent="." unique_id=86726711 instance=ExtResource("9_b8adl")]
+position = Vector2(2660, 485)
+
+[node name="CheckpointFlag" parent="." unique_id=1365089801 instance=ExtResource("10_0we2k")]
+position = Vector2(3412, 533)
 
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]

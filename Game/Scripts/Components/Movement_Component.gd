@@ -5,6 +5,7 @@ class_name movement_component extends Node2D
 @export var jump_velocity: float = -375
 #@export var ACCELERATION: float = 0.2
 #@export var FRICTION: float = 0.8
+@export var jump_sfx: AudioStreamPlayer2D
 
 var direction: Vector2 = Vector2.ZERO
 
@@ -14,6 +15,7 @@ func detect_movement(_delta):
 	
 	if Input.is_action_just_pressed("jump") and player.is_on_floor():
 		player.velocity.y = jump_velocity
+		jump_sfx.play()
 	
 	if movement_dir:
 		player.velocity.x = SPEED * sign(movement_dir)

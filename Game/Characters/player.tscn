@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://chqs6fv54iyul" path="res://Game/Scripts/Components/sprite_comp.gd" id="7_e4xx2"]
 [ext_resource type="Script" uid="uid://bn3m701whf6rj" path="res://Game/Scripts/Components/find_interactables_comp.gd" id="8_jvct1"]
 [ext_resource type="Script" uid="uid://btgep7tpp0wpw" path="res://Game/Scripts/Components/Movement_Component.gd" id="9_8k4rx"]
+[ext_resource type="AudioStream" uid="uid://v8bpuhpaqav4" path="res://Files/Sounds/sfx_jump.ogg" id="10_t5s5p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t5s5p"]
 atlas = ExtResource("2_8k4rx")
@@ -82,9 +83,10 @@ shape = SubResource("CapsuleShape2D_8k4rx")
 
 [node name="Components" type="Node2D" parent="." unique_id=1597204787]
 
-[node name="Movement Comp" type="Node2D" parent="Components" unique_id=1347893060 node_paths=PackedStringArray("player")]
+[node name="Movement Comp" type="Node2D" parent="Components" unique_id=1347893060 node_paths=PackedStringArray("player", "jump_sfx")]
 script = ExtResource("9_8k4rx")
 player = NodePath("../..")
+jump_sfx = NodePath("../../JumpSFX")
 
 [node name="Sprite Comp" type="Node2D" parent="Components" unique_id=2070181123 node_paths=PackedStringArray("player", "sprite")]
 script = ExtResource("7_e4xx2")
@@ -125,6 +127,10 @@ drag_vertical_enabled = true
 drag_top_margin = 0.0
 drag_right_margin = 0.0
 editor_draw_drag_margin = true
+
+[node name="JumpSFX" type="AudioStreamPlayer2D" parent="." unique_id=1693323547]
+stream = ExtResource("10_t5s5p")
+bus = &"SFX"
 
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
 [connection signal="body_exited" from="DeathArea" to="." method="_on_death_area_body_exited"]

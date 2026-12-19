@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://diu3c5eerdeky" path="res://Game/Scenes/CheckpointFlag.tscn" id="10_0we2k"]
 [ext_resource type="PackedScene" uid="uid://ydra6vyrf6t7" path="res://Game/Scenes/Coin.tscn" id="11_5b740"]
 [ext_resource type="AudioStream" uid="uid://ctmfgqrtd6fya" path="res://Files/Sounds/sfx_coin.ogg" id="12_gvl0h"]
+[ext_resource type="PackedScene" uid="uid://c6cas677wna6o" path="res://Game/Scenes/Background.tscn" id="13_fcghq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -560,27 +561,28 @@ size = Vector2(5516, 48)
 
 [node name="Test" type="Node2D" unique_id=1797517126 node_paths=PackedStringArray("coin_sfx")]
 script = ExtResource("1_bfgj4")
-coin_sfx = NodePath("Node/CoinSFX")
+coin_sfx = NodePath("Sounds/CoinSFX")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=987597919]
+position = Vector2(0, -120)
 tile_map_data = PackedByteArray("AAABACgAAAAMAAkAAAAFACgAAAALAAkAAAAJACgAAAALAAkAAAANACgAAAALAAkAAAARACgAAAALAAkAAAAVACgAAAALAAkAAAAZACgAAAALAAkAAAAdACgAAAALAAkAAAAhACgAAAALAAkAAAAlACgAAAALAAkAAAApACgAAAALAAkAAAAtACgAAAALAAkAAAAxACgAAAALAAkAAAA1ACgAAAALAAkAAAA5ACgAAAALAAkAAAA9ACgAAAALAAkAAABBACgAAAALAAkAAABFACgAAAALAAkAAABJACgAAAALAAkAAABNACgAAAALAAkAAABRACgAAAALAAkAAABVACgAAAALAAkAAABZACgAAAALAAkAAABdACgAAAALAAkAAABhACgAAAALAAkAAABlACgAAAALAAkAAABpACgAAAALAAkAAABtACgAAAALAAkAAABxACgAAAALAAkAAAB1ACgAAAALAAkAAAB5ACgAAAALAAkAAAB9ACgAAAALAAkAAACBACgAAAALAAkAAACFACgAAAALAAkAAACJACgAAAALAAkAAACNACgAAAALAAkAAACRACgAAAALAAkAAACVACgAAAALAAkAAACZACgAAAALAAkAAACdACgAAAALAAkAAAChACgAAAALAAkAAAClACgAAAALAAkAAACpACgAAAANAAkAAAABACwAAAAJAAkAAACpACwAAAAKAAkAAAAFACwAAAAIAAkAAAAJACwAAAAIAAkAAAANACwAAAAIAAkAAAARACwAAAAIAAkAAAAVACwAAAAIAAkAAAAZACwAAAAIAAkAAAAdACwAAAAIAAkAAAAhACwAAAAIAAkAAAAlACwAAAAIAAkAAAApACwAAAAIAAkAAAAtACwAAAAIAAkAAAAxACwAAAAIAAkAAAA1ACwAAAAIAAkAAAA5ACwAAAAIAAkAAAA9ACwAAAAIAAkAAABBACwAAAAIAAkAAABFACwAAAAIAAkAAABJACwAAAAIAAkAAABNACwAAAAIAAkAAABRACwAAAAIAAkAAABVACwAAAAIAAkAAABZACwAAAAIAAkAAABdACwAAAAIAAkAAABhACwAAAAIAAkAAABlACwAAAAIAAkAAABpACwAAAAIAAkAAABtACwAAAAIAAkAAABxACwAAAAIAAkAAAB1ACwAAAAIAAkAAAB5ACwAAAAIAAkAAAB9ACwAAAAIAAkAAACBACwAAAAIAAkAAACFACwAAAAIAAkAAACJACwAAAAIAAkAAACNACwAAAAIAAkAAACRACwAAAAIAAkAAACVACwAAAAIAAkAAACZACwAAAAIAAkAAACdACwAAAAIAAkAAAChACwAAAAIAAkAAAClACwAAAAIAAkAAABJAB0AAAAGAAAAAABdAB0AAAAGAAAAAABZAB0AAAAQAAAAAABhAB0AAAAQAAAAAABlAB0AAAAGAAAAAABpAB0AAAAQAAAAAABhABIAAAAGAAAAAAB5ACQAAAAJAAAAAAB9ACQAAAAJAAAAAAB5ACAAAAAJAAAAAAB9ACAAAAAJAAAAAACSACQAAAAJAAAAAACWACQAAAAJAAAAAACWACAAAAAJAAAAAACSACAAAAAJAAAAAACSABwAAAAJAAAAAACWABwAAAAJAAAAAADAACgAAAAMAAkAAADAACwAAAAJAAkAAADEACgAAAALAAkAAADIACgAAAALAAkAAADMACgAAAALAAkAAADQACgAAAALAAkAAADUACgAAAALAAkAAADYACgAAAALAAkAAADcACgAAAALAAkAAADgACgAAAALAAkAAADkACgAAAALAAkAAADoACgAAAALAAkAAADsACgAAAALAAkAAADwACgAAAALAAkAAAD0ACgAAAALAAkAAAD4ACgAAAALAAkAAAD8ACgAAAALAAkAAAAAASgAAAALAAkAAADEACwAAAAIAAkAAADIACwAAAAIAAkAAADMACwAAAAIAAkAAADQACwAAAAIAAkAAADUACwAAAAIAAkAAADYACwAAAAIAAkAAADcACwAAAAIAAkAAADgACwAAAAIAAkAAADkACwAAAAIAAkAAADoACwAAAAIAAkAAADsACwAAAAIAAkAAADwACwAAAAIAAkAAAD0ACwAAAAIAAkAAAD4ACwAAAAIAAkAAAD8ACwAAAAIAAkAAAAAASwAAAAIAAkAAAA=")
 tile_set = SubResource("TileSet_1rwmx")
 
 [node name="Player" parent="." unique_id=1355385065 instance=ExtResource("1_vr4qq")]
-position = Vector2(836, 525)
+position = Vector2(836, 397)
 
 [node name="Box" parent="." unique_id=1226544528 instance=ExtResource("3_1rwmx")]
 position = Vector2(1032, 432)
 physics_material_override = SubResource("PhysicsMaterial_1rwmx")
 
 [node name="Enemy" parent="." unique_id=1650815879 instance=ExtResource("4_7tyvm")]
-position = Vector2(2176, 536)
+position = Vector2(2176, 408)
 
 [node name="KillBox" type="Area2D" parent="." unique_id=69278333]
 position = Vector2(1176, 1216)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KillBox" unique_id=100057700]
-position = Vector2(1473, 14)
+position = Vector2(1441, -442)
 shape = SubResource("RectangleShape2D_bfgj4")
 
 [node name="LeftBound" type="StaticBody2D" parent="." unique_id=1638667225]
@@ -593,26 +595,45 @@ physics_material_override = SubResource("PhysicsMaterial_bhunq")
 shape = SubResource("WorldBoundaryShape2D_bhunq")
 
 [node name="ItemBox" parent="." unique_id=16580660 instance=ExtResource("6_pigms")]
-position = Vector2(1684, 293)
+position = Vector2(1692, 173)
 
 [node name="CoinBox" parent="." unique_id=455482392 instance=ExtResource("7_y6wp5")]
-position = Vector2(1428, 293)
+position = Vector2(1428, 173)
 
 [node name="Button" parent="." unique_id=2047819422 instance=ExtResource("8_5bmly")]
-position = Vector2(3188, 589)
+position = Vector2(3196, 469)
 
 [node name="JBox" parent="." unique_id=86726711 instance=ExtResource("9_b8adl")]
-position = Vector2(2660, 485)
+position = Vector2(2700, 349)
 
 [node name="CheckpointFlag" parent="." unique_id=1365089801 instance=ExtResource("10_0we2k")]
-position = Vector2(3412, 533)
+position = Vector2(3404, 405)
 
 [node name="Coin" parent="." unique_id=388784511 instance=ExtResource("11_5b740")]
-position = Vector2(1312, 480)
+position = Vector2(1312, 360)
 
-[node name="Node" type="Node" parent="." unique_id=520016645]
+[node name="Sounds" type="Node" parent="." unique_id=520016645]
 
-[node name="CoinSFX" type="AudioStreamPlayer2D" parent="Node" unique_id=491594330]
+[node name="CoinSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=491594330]
 stream = ExtResource("12_gvl0h")
+bus = &"SFX"
+
+[node name="Background" type="Node" parent="." unique_id=1303491899]
+
+[node name="Clouds" parent="Background" unique_id=1116542610 instance=ExtResource("13_fcghq")]
+
+[node name="Clouds" parent="Background/Clouds" index="0" unique_id=403370373]
+visible = true
+
+[node name="Hills" parent="Background" unique_id=1344751750 instance=ExtResource("13_fcghq")]
+
+[node name="Clouds" parent="Background/Hills" index="0" unique_id=403370373]
+visible = true
+
+[node name="Hills" parent="Background/Hills" index="2" unique_id=1751121810]
+visible = true
 
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
+
+[editable path="Background/Clouds"]
+[editable path="Background/Hills"]

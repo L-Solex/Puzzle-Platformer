@@ -12,6 +12,6 @@ func _ready() -> void:
 func activate_checkpoint(body: CharacterBody2D):
 	if body:
 		activated = true
-		
+		body.spawn_position = checkpoint_spawn.global_position
 		if activated == true:
 			item_sprite.set_sprite()

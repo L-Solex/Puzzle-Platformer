@@ -6,9 +6,11 @@ extends CharacterBody2D
 
 var player_health: int
 var can_take_dmg: bool = true
+var spawn_position: Vector2
 
 func _ready() -> void:
 	player_health = GlobalSignals.player_health
+	spawn_position = global_position
 	#GlobalSignals.decrease_health.connect(dmg_sfx.play)
 	pass
 
@@ -25,12 +27,14 @@ func _physics_process(delta: float) -> void:
 func die():
 	print("The Player has died")
 	#queue_free()
-	get_tree().reload_current_scene.call_deferred()
+	#get_tree().reload_current_scene.call_deferred()
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	player_health = GlobalSignals.player_health
 
 func take_damage(dmg_amt: int):
 	player_health -= dmg_amt
 	dmg_sfx.play()
-	print_debug("Dmg sound effect playing")
 	if player_health <= 0:
 		die()
 	

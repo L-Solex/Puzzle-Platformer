@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://ydra6vyrf6t7" path="res://Game/Scenes/Coin.tscn" id="11_5b740"]
 [ext_resource type="AudioStream" uid="uid://ctmfgqrtd6fya" path="res://Files/Sounds/sfx_coin.ogg" id="12_gvl0h"]
 [ext_resource type="PackedScene" uid="uid://c6cas677wna6o" path="res://Game/Scenes/Background.tscn" id="13_fcghq"]
+[ext_resource type="Texture2D" uid="uid://bxpv8xx51x2em" path="res://Files/Sprites/Backgrounds/Default/background_solid_grass.png" id="14_jyvdu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -632,6 +633,12 @@ visible = true
 
 [node name="Hills" parent="Background/Hills" index="2" unique_id=1751121810]
 visible = true
+
+[node name="Green" type="Sprite2D" parent="Background" unique_id=67869152]
+z_index = -100
+position = Vector2(3251, 748)
+scale = Vector2(26.585936, 1.84375)
+texture = ExtResource("14_jyvdu")
 
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
 

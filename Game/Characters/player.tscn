@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://btgep7tpp0wpw" path="res://Game/Scripts/Components/Movement_Component.gd" id="9_8k4rx"]
 [ext_resource type="AudioStream" uid="uid://v8bpuhpaqav4" path="res://Files/Sounds/sfx_jump.ogg" id="10_t5s5p"]
 [ext_resource type="AudioStream" uid="uid://cquvltuo4h33x" path="res://Files/Sounds/sfx_hurt.ogg" id="11_rr3i4"]
+[ext_resource type="AudioStream" uid="uid://y40473rqkxuh" path="res://Files/Sounds/sfx_disappear.ogg" id="12_nqy6p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t5s5p"]
 atlas = ExtResource("2_8k4rx")
@@ -65,12 +66,13 @@ height = 100.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_e4xx2"]
 radius = 248.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1355385065 node_paths=PackedStringArray("move_comp", "sprite_component", "dmg_sfx")]
+[node name="Player" type="CharacterBody2D" unique_id=1355385065 node_paths=PackedStringArray("move_comp", "sprite_component", "dmg_sfx", "death_sfx")]
 collision_mask = 14
 script = ExtResource("1_jvct1")
 move_comp = NodePath("Components/Movement Comp")
 sprite_component = NodePath("Components/Sprite Comp")
 dmg_sfx = NodePath("SFX/DmgSFX")
+death_sfx = NodePath("SFX/DeathSFX")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1928272880]
 unique_name_in_owner = true
@@ -138,6 +140,10 @@ bus = &"SFX"
 
 [node name="DmgSFX" type="AudioStreamPlayer" parent="SFX" unique_id=838575433]
 stream = ExtResource("11_rr3i4")
+bus = &"SFX"
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="SFX" unique_id=2080318757]
+stream = ExtResource("12_nqy6p")
 bus = &"SFX"
 
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]

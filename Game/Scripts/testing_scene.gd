@@ -10,3 +10,7 @@ func _on_kill_box_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and body.has_method("die"):
 		#get_tree().reload_current_scene.call_deferred()
 		body.die()
+	if (body.is_in_group("Draggable") or body is RigidBody2D) and body.has_node("%DraggableComponent"):
+		print_debug("Box touched killbox")
+		var drag_comp = body.get_node("%DraggableComponent")
+		drag_comp.reset_position()

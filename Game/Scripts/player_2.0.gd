@@ -3,14 +3,17 @@ extends CharacterBody2D
 @export var move_comp: movement_component
 @export var sprite_component: sprite_comp
 @export var dmg_sfx: AudioStreamPlayer
+@export var death_sfx: AudioStreamPlayer
 
 var player_health: int
 var can_take_dmg: bool = true
 var spawn_position: Vector2
+var player_lives: int
 
 func _ready() -> void:
 	player_health = GlobalSignals.player_health
 	spawn_position = global_position
+	player_lives = GlobalSignals.player_lives
 	#GlobalSignals.decrease_health.connect(dmg_sfx.play)
 	pass
 
@@ -26,11 +29,17 @@ func _physics_process(delta: float) -> void:
 
 func die():
 	print("The Player has died")
+	death_sfx.play()
 	#queue_free()
 	#get_tree().reload_current_scene.call_deferred()
 	global_position = spawn_position
 	velocity = Vector2.ZERO
 	player_health = GlobalSignals.player_health
+	player_lives -= 1
+	
+	if player_lives < 0:
+		print_debug("Lost all lives")
+		get_tree().reload_current_scene.call_deferred()
 
 func take_damage(dmg_amt: int):
 	player_health -= dmg_amt

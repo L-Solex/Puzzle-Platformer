@@ -28,6 +28,7 @@ shape = SubResource("RectangleShape2D_mix3s")
 [node name="Components" type="Node2D" parent="." unique_id=1182223299]
 
 [node name="Draggable_Component" type="Node2D" parent="Components" unique_id=1713919189 node_paths=PackedStringArray("parent_node", "texture")]
+unique_name_in_owner = true
 script = ExtResource("2_o40hd")
 parent_node = NodePath("../..")
 texture = [NodePath("../../Sprite2D")]

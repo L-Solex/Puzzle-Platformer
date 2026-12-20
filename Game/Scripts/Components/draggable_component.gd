@@ -6,11 +6,18 @@ class_name DraggableComponent extends Node2D
 @export var interactable: bool = true
 var draggable: bool = false
 var offset: Vector2
+var spawn_position: Vector2
+
+func _ready() -> void:
+	spawn_position = parent_node.global_position
 
 func _physics_process(_delta: float) -> void:
 	if interactable == true and Input.is_action_pressed("left_click") and draggable == true:
 		parent_node.position = get_global_mouse_position()# - offset
 		parent_node.set_collision_layer_value(4, false)
+
+func reset_position() -> void:
+	parent_node.global_position = spawn_position
 
 func _on_box_mouse_entered() -> void:
 	draggable = true

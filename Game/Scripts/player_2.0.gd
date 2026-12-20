@@ -2,12 +2,14 @@ extends CharacterBody2D
 
 @export var move_comp: movement_component
 @export var sprite_component: sprite_comp
+@export var dmg_sfx: AudioStreamPlayer
 
 var player_health: int
 var can_take_dmg: bool = true
 
 func _ready() -> void:
 	player_health = GlobalSignals.player_health
+	#GlobalSignals.decrease_health.connect(dmg_sfx.play)
 	pass
 
 func _physics_process(delta: float) -> void:
@@ -27,7 +29,8 @@ func die():
 
 func take_damage(dmg_amt: int):
 	player_health -= dmg_amt
-	
+	dmg_sfx.play()
+	print_debug("Dmg sound effect playing")
 	if player_health <= 0:
 		die()
 	

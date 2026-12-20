@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var coin_sfx: AudioStreamPlayer2D
+@export var coin_sfx: AudioStreamPlayer
 
 
 func _ready() -> void:

@@ -614,7 +614,7 @@ position = Vector2(1312, 360)
 
 [node name="Sounds" type="Node" parent="." unique_id=520016645]
 
-[node name="CoinSFX" type="AudioStreamPlayer2D" parent="Sounds" unique_id=491594330]
+[node name="CoinSFX" type="AudioStreamPlayer" parent="Sounds" unique_id=1390510094]
 stream = ExtResource("12_gvl0h")
 bus = &"SFX"
 

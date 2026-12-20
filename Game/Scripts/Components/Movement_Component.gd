@@ -5,7 +5,7 @@ class_name movement_component extends Node2D
 @export var jump_velocity: float = -375
 #@export var ACCELERATION: float = 0.2
 #@export var FRICTION: float = 0.8
-@export var jump_sfx: AudioStreamPlayer2D
+@export var jump_sfx: AudioStreamPlayer
 
 var direction: Vector2 = Vector2.ZERO
 

@@ -4,6 +4,7 @@ var coin_counter: int = 0
 var player_health: int = 3
 
 signal increase_coin_count
+signal play_coin_sfx
 signal decrease_health
 signal increase_health
 signal button_activated

@@ -19,6 +19,9 @@ func _on_box_mouse_entered() -> void:
 		sprite.self_modulate = Color(1.353, 1.353, 1.353)
 
 func _on_box_mouse_exited() -> void:
+	if Input.is_action_pressed("left_click"):
+		draggable = true
+		return
 	draggable = false
 	#interactable = false
 	parent_node.set_collision_layer_value(4, true)

@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://dbnedetnl52eb" path="res://Files/Sprites/Tiles/Default/door_closed_top.png" id="1_6me2w"]
 [ext_resource type="Texture2D" uid="uid://b3vndrov3xgno" path="res://Files/Sprites/Tiles/Default/door_open_top.png" id="2_82tpo"]
+[ext_resource type="Texture2D" uid="uid://i4kiaj5mr46y" path="res://Files/Sprites/Tiles/Default/door_closed.png" id="3_4jx10"]
+[ext_resource type="Texture2D" uid="uid://cmh2hqct8l0id" path="res://Files/Sprites/Tiles/Default/door_open.png" id="4_y6l6j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4jx10"]
 atlas = ExtResource("1_6me2w")
@@ -30,17 +32,51 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvsfm"]
+atlas = ExtResource("3_4jx10")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fh2m6"]
+atlas = ExtResource("4_y6l6j")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3wnsx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvsfm")
+}],
+"loop": 0,
+"name": &"ClosedDoor",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fh2m6")
+}],
+"loop": 0,
+"name": &"OpenDoor",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(100, 64)
+size = Vector2(100, 128)
 
 [node name="Door" type="Node2D" unique_id=292579204]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=84346246]
+[node name="DoorTop" type="AnimatedSprite2D" parent="." unique_id=84346246]
 sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"ClosedDoor"
+autoplay = "ClosedDoor"
+
+[node name="DoorBottom" type="AnimatedSprite2D" parent="." unique_id=639160103]
+position = Vector2(0, 64)
+sprite_frames = SubResource("SpriteFrames_3wnsx")
 animation = &"ClosedDoor"
 autoplay = "ClosedDoor"
 
 [node name="EnterDoorArea" type="Area2D" parent="." unique_id=497080629]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnterDoorArea" unique_id=1897709463]
+position = Vector2(0, 32)
 shape = SubResource("RectangleShape2D_bhunq")

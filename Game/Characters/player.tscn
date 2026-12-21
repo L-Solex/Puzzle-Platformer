@@ -91,6 +91,7 @@ shape = SubResource("CapsuleShape2D_8k4rx")
 script = ExtResource("9_8k4rx")
 player = NodePath("../..")
 jump_sfx = NodePath("../../SFX/JumpSFX")
+coyote_timer = 0.15
 
 [node name="Sprite Comp" type="Node2D" parent="Components" unique_id=2070181123 node_paths=PackedStringArray("player", "sprite")]
 script = ExtResource("7_e4xx2")

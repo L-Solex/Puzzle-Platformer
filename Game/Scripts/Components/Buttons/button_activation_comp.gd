@@ -7,6 +7,9 @@ class_name button_activation_comp extends Node2D
 
 var activated: bool = false
 
+signal button_activated
+signal button_deactivated
+
 func _ready() -> void:
 	sprite.play("ButtonUp")
 
@@ -15,9 +18,11 @@ func activate_button():
 	
 	if activated == true:
 		item_sprite_comp.set_sprite()
-		GlobalSignals.button_activated.emit()
+		#GlobalSignals.button_activated.emit()
+		button_activated.emit()
 
 func deactivate_button():
 	if needs_constant_pressure == true:
 		activated = false
 		item_sprite_comp.reset_sprite()
+		button_deactivated.emit()

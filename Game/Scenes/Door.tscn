@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b3vndrov3xgno" path="res://Files/Sprites/Tiles/Default/door_open_top.png" id="2_82tpo"]
 [ext_resource type="Texture2D" uid="uid://i4kiaj5mr46y" path="res://Files/Sprites/Tiles/Default/door_closed.png" id="3_4jx10"]
 [ext_resource type="Texture2D" uid="uid://cmh2hqct8l0id" path="res://Files/Sprites/Tiles/Default/door_open.png" id="4_y6l6j"]
+[ext_resource type="Script" uid="uid://7d6ygy4vxpe0" path="res://Game/Scripts/Components/item_sprite_component.gd" id="5_y6l6j"]
+[ext_resource type="Script" uid="uid://ctd46ymsn47gs" path="res://Game/Scripts/Components/door_component.gd" id="6_uvsfm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4jx10"]
 atlas = ExtResource("1_6me2w")
@@ -63,6 +65,7 @@ animations = [{
 size = Vector2(100, 128)
 
 [node name="Door" type="Node2D" unique_id=292579204]
+z_index = -99
 
 [node name="DoorTop" type="AnimatedSprite2D" parent="." unique_id=84346246]
 sprite_frames = SubResource("SpriteFrames_bhunq")
@@ -80,3 +83,29 @@ autoplay = "ClosedDoor"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnterDoorArea" unique_id=1897709463]
 position = Vector2(0, 32)
 shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="Components" type="Node2D" parent="." unique_id=1774201692]
+
+[node name="TopSpritecomp" type="Node2D" parent="Components" unique_id=200427268 node_paths=PackedStringArray("root", "sprite")]
+script = ExtResource("5_y6l6j")
+root = NodePath("../..")
+sprite = NodePath("../../DoorTop")
+starting_sprite_name = "ClosedDoor"
+other_sprite_name = "OpenDoor"
+metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
+
+[node name="BottomSpriteComp" type="Node2D" parent="Components" unique_id=2033023432 node_paths=PackedStringArray("root", "sprite")]
+script = ExtResource("5_y6l6j")
+root = NodePath("../..")
+sprite = NodePath("../../DoorBottom")
+starting_sprite_name = "ClosedDoor"
+other_sprite_name = "OpenDoor"
+metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
+
+[node name="DoorComp" type="Node" parent="Components" unique_id=906505460 node_paths=PackedStringArray("door_sprites")]
+script = ExtResource("6_uvsfm")
+door_sprites = [NodePath("../../DoorTop"), NodePath("../../DoorBottom")]
+metadata/_custom_type_script = "uid://ctd46ymsn47gs"
+
+[connection signal="body_entered" from="EnterDoorArea" to="Components/DoorComp" method="_on_enter_door_area_body_entered"]
+[connection signal="body_exited" from="EnterDoorArea" to="Components/DoorComp" method="_on_enter_door_area_body_exited"]

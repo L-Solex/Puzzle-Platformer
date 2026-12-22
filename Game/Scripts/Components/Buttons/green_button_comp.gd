@@ -1,6 +1,6 @@
 extends button_activation_comp
 
-@export var connection: Node2D
+#@export var connection: Node2D
 
 func _on_button_body_entered(body: Node2D) -> void:
 	if body:

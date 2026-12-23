@@ -3,7 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://dee16jvweeydm" path="res://Files/Sprites/Tiles/Default/switch_green_pressed.png" id="1_3wnsx"]
 [ext_resource type="Texture2D" uid="uid://bjf2cga1vvs0k" path="res://Files/Sprites/Tiles/Default/switch_green.png" id="2_57gpn"]
 [ext_resource type="Script" uid="uid://7d6ygy4vxpe0" path="res://Game/Scripts/Components/item_sprite_component.gd" id="3_t817w"]
-[ext_resource type="Script" uid="uid://cfnnwgw7ypjwf" path="res://Game/Scripts/Components/Buttons/green_button_comp.gd" id="4_3wnsx"]
+[ext_resource type="AudioStream" uid="uid://cegdek1jh7cxv" path="res://Files/Sounds/switch_activate.wav" id="5_6lvf1"]
+[ext_resource type="Script" uid="uid://cv62bmb3rnwux" path="res://Game/Scripts/Components/Buttons/button_activation_comp.gd" id="5_onodw"]
+[ext_resource type="AudioStream" uid="uid://c4un5nixyip55" path="res://Files/Sounds/switch_appear.wav" id="6_onodw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6lvf1"]
 atlas = ExtResource("1_3wnsx")
@@ -58,12 +60,25 @@ starting_sprite_name = "ButtonUp"
 other_sprite_name = "ButtonDown"
 metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
 
-[node name="GreenButtonComp" type="Node2D" parent="Components" unique_id=2020758451 node_paths=PackedStringArray("root", "sprite", "item_sprite_comp")]
-script = ExtResource("4_3wnsx")
+[node name="BtnActivationComp" type="Node2D" parent="Components" unique_id=236117333 node_paths=PackedStringArray("root", "sprite", "item_sprite_comp", "activate_sfx", "deactivate_sfx")]
+script = ExtResource("5_onodw")
 needs_constant_pressure = true
 root = NodePath("../..")
 sprite = NodePath("../../AnimatedSprite2D")
 item_sprite_comp = NodePath("../ItemSpriteComp")
+activate_sfx = NodePath("../../Sounds/ActivateSFX")
+deactivate_sfx = NodePath("../../Sounds/DeactivateSFX")
+metadata/_custom_type_script = "uid://cv62bmb3rnwux"
 
-[connection signal="body_entered" from="." to="Components/GreenButtonComp" method="_on_button_body_entered"]
-[connection signal="body_exited" from="." to="Components/GreenButtonComp" method="_on_green_button_body_exited"]
+[node name="Sounds" type="Node" parent="." unique_id=1725748574]
+
+[node name="ActivateSFX" type="AudioStreamPlayer" parent="Sounds" unique_id=48649663]
+stream = ExtResource("5_6lvf1")
+bus = &"SFX"
+
+[node name="DeactivateSFX" type="AudioStreamPlayer" parent="Sounds" unique_id=199866970]
+stream = ExtResource("6_onodw")
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="Components/BtnActivationComp" method="activate_button"]
+[connection signal="body_exited" from="." to="Components/BtnActivationComp" method="deactivate_button"]

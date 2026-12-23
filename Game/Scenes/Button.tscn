@@ -60,6 +60,7 @@ metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
 
 [node name="GreenButtonComp" type="Node2D" parent="Components" unique_id=2020758451 node_paths=PackedStringArray("root", "sprite", "item_sprite_comp")]
 script = ExtResource("4_3wnsx")
+needs_constant_pressure = true
 root = NodePath("../..")
 sprite = NodePath("../../AnimatedSprite2D")
 item_sprite_comp = NodePath("../ItemSpriteComp")

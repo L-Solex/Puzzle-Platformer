@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bxpv8xx51x2em" path="res://Files/Sprites/Backgrounds/Default/background_solid_grass.png" id="14_jyvdu"]
 [ext_resource type="Texture2D" uid="uid://dfy3yholap12y" path="res://Files/Sprites/Backgrounds/Default/background_solid_sky.png" id="15_0abh5"]
 [ext_resource type="PackedScene" uid="uid://jjpjkvxjh40n" path="res://Game/Scenes/Door.tscn" id="16_2k2kt"]
+[ext_resource type="PackedScene" uid="uid://bj2s1gwtbvdlr" path="res://Game/Scenes/Spring.tscn" id="17_lylsp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -647,6 +648,9 @@ texture = ExtResource("14_jyvdu")
 position = Vector2(2228.0002, -128)
 scale = Vector2(34.59375, 1)
 texture = ExtResource("15_0abh5")
+
+[node name="Spring" parent="." unique_id=1917833784 instance=ExtResource("17_lylsp")]
+position = Vector2(1848, 432)
 
 [node name="Door" parent="." unique_id=292579204 instance=ExtResource("16_2k2kt")]
 position = Vector2(3992, 400)

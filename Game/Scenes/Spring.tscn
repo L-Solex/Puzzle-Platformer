@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://buc3bvnicuxr0" path="res://Files/Sprites/Tiles/Default/spring.png" id="1_vn4bb"]
 [ext_resource type="Script" uid="uid://cqv0ylxsfekvm" path="res://Game/Scripts/Components/draggable_component.gd" id="2_cs1wf"]
 [ext_resource type="Script" uid="uid://b5t1h0ceriwem" path="res://Game/Scripts/Components/bouncing_comp.gd" id="3_cs1wf"]
+[ext_resource type="AudioStream" uid="uid://5dtnn73t62jl" path="res://Files/Sounds/spring.wav" id="4_kfa62"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fna86"]
 
@@ -58,8 +59,9 @@ metadata/_custom_type_script = "uid://cqv0ylxsfekvm"
 position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_vn4bb")
 
-[node name="bouncing_comp" type="Node2D" parent="Components" unique_id=1695662483]
+[node name="BouncingComp" type="Node2D" parent="Components" unique_id=1695662483 node_paths=PackedStringArray("spring_sfx")]
 script = ExtResource("3_cs1wf")
+spring_sfx = NodePath("../../Sounds/SpringSFX")
 metadata/_custom_type_script = "uid://b5t1h0ceriwem"
 
 [node name="ActivateSpringArea" type="Area2D" parent="." unique_id=582493088]
@@ -69,6 +71,12 @@ collision_layer = 8
 position = Vector2(0, -19)
 shape = SubResource("RectangleShape2D_uad3y")
 
+[node name="Sounds" type="Node" parent="." unique_id=1888714265]
+
+[node name="SpringSFX" type="AudioStreamPlayer" parent="Sounds" unique_id=126784602]
+stream = ExtResource("4_kfa62")
+bus = &"SFX"
+
 [connection signal="mouse_entered" from="Components/DraggableComponent/DraggableArea" to="Components/DraggableComponent" method="_on_box_mouse_entered"]
 [connection signal="mouse_exited" from="Components/DraggableComponent/DraggableArea" to="Components/DraggableComponent" method="_on_box_mouse_exited"]
-[connection signal="body_entered" from="ActivateSpringArea" to="Components/bouncing_comp" method="_on_activate_spring_area_body_entered"]
+[connection signal="body_entered" from="ActivateSpringArea" to="Components/BouncingComp" method="_on_activate_spring_area_body_entered"]

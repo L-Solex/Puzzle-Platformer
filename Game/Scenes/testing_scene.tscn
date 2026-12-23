@@ -645,6 +645,7 @@ scale = Vector2(42.91797, 1.84375)
 texture = ExtResource("14_jyvdu")
 
 [node name="Sky Blue" type="Sprite2D" parent="Background" unique_id=2009584795]
+z_index = -15
 position = Vector2(2228.0002, -128)
 scale = Vector2(34.59375, 1)
 texture = ExtResource("15_0abh5")

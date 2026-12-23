@@ -54,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 func _on_enter_door_area_body_entered(body: Node2D) -> void:
-	print_debug("Something has entered the door interact area!")
+	#print_debug("Something has entered the door interact area!")
 	if body is CharacterBody2D:
 		player_in_area = true
 	pass # Replace with function body.

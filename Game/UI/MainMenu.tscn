@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c2tj5fqxnf11e"]
+
+[ext_resource type="Texture2D" uid="uid://7hoef8ef5010" path="res://Files/Sample A.png" id="1_lss2e"]
+[ext_resource type="Script" uid="uid://c2cw6xwmyl5xn" path="res://Game/UI/main_menu.gd" id="1_qbb1v"]
+[ext_resource type="PackedScene" uid="uid://cc36lb50b13sl" path="res://Game/Scenes/testing_scene.tscn" id="2_pln7h"]
+
+[node name="MainMenu" type="Control" unique_id=1407483129]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qbb1v")
+next_scene = ExtResource("2_pln7h")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=637229594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=457829022]
+visible = false
+layout_mode = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1657370425]
+z_index = -5
+texture_filter = 2
+layout_mode = 2
+texture = ExtResource("1_lss2e")
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1949396189]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=179637849]
+layout_mode = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=173273132]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Play"
+
+[node name="Settings" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=2098245469]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Settings"
+
+[node name="Exit" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=500108189]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Exit"
+
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/Play" to="." method="play"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/Settings" to="." method="settings"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/Exit" to="." method="exit"]

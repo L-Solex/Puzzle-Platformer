@@ -1,9 +1,56 @@
 [gd_scene format=3 uid="uid://dpgamo5igpo5o"]
 
-[node name="GameUi" type="Control" unique_id=340365841]
+[ext_resource type="Script" uid="uid://cffbrux2phcys" path="res://Game/UI/game_ui.gd" id="1_m2t0n"]
+[ext_resource type="Texture2D" uid="uid://n5n4w2hs0jwd" path="res://Files/Sprites/Tiles/Default/hud_player_purple.png" id="1_yqtbs"]
+[ext_resource type="Texture2D" uid="uid://cev2gqtplnhlu" path="res://Files/Sprites/Tiles/Default/hud_character_multiply.png" id="2_pmghy"]
+[ext_resource type="Texture2D" uid="uid://dq6llmmni3n5w" path="res://Files/Sprites/Tiles/Default/hud_character_3.png" id="3_m2t0n"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_pln7h"]
+
+[node name="GameUI" type="Control" unique_id=340365841 node_paths=PackedStringArray("lives_count_icon")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_m2t0n")
+lives_count_icon = NodePath("HealthUI/HBoxContainer/LivesNumber")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=181164746]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 3
+
+[node name="TextureRect" type="TextureRect" parent="GridContainer" unique_id=1375423842]
+layout_mode = 2
+texture = SubResource("AnimatedTexture_pln7h")
+
+[node name="HealthUI" type="Control" parent="." unique_id=1774119123]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealthUI" unique_id=102027614]
+layout_mode = 1
+offset_right = 128.0
+offset_bottom = 64.0
+theme_override_constants/separation = 0
+
+[node name="PlayerIcon" type="TextureRect" parent="HealthUI/HBoxContainer" unique_id=1538769644]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_yqtbs")
+
+[node name="X" type="TextureRect" parent="HealthUI/HBoxContainer" unique_id=570983094]
+layout_mode = 2
+texture = ExtResource("2_pmghy")
+
+[node name="LivesNumber" type="TextureRect" parent="HealthUI/HBoxContainer" unique_id=1884293730]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3_m2t0n")

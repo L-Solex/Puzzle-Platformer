@@ -10,6 +10,8 @@ var can_take_dmg: bool = true
 var spawn_position: Vector2
 var player_lives: int
 
+signal change_player_lives(lives_count: int)
+
 func _ready() -> void:
 	player_health = GlobalSignals.player_health
 	spawn_position = global_position
@@ -36,6 +38,7 @@ func die():
 	velocity = Vector2.ZERO
 	player_health = GlobalSignals.player_health
 	player_lives -= 1
+	change_player_lives.emit(player_lives)
 	
 	if player_lives < 0:
 		print_debug("Lost all lives")

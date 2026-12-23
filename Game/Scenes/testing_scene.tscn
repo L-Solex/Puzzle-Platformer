@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dfy3yholap12y" path="res://Files/Sprites/Backgrounds/Default/background_solid_sky.png" id="15_0abh5"]
 [ext_resource type="PackedScene" uid="uid://jjpjkvxjh40n" path="res://Game/Scenes/Door.tscn" id="16_2k2kt"]
 [ext_resource type="PackedScene" uid="uid://bj2s1gwtbvdlr" path="res://Game/Scenes/Spring.tscn" id="17_lylsp"]
+[ext_resource type="PackedScene" uid="uid://dpgamo5igpo5o" path="res://Game/UI/GameUI.tscn" id="18_yf7hh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -658,6 +659,11 @@ position = Vector2(3992, 400)
 
 [node name="DoorComp" parent="Door/Components" parent_id_path=PackedInt32Array(292579204, 1774201692) index="2" unique_id=906505460 node_paths=PackedStringArray("trigger_node")]
 trigger_node = NodePath("../../../Button")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1351358196]
+
+[node name="GameUI" parent="CanvasLayer" unique_id=340365841 node_paths=PackedStringArray("player") instance=ExtResource("18_yf7hh")]
+player = NodePath("../../Player")
 
 [connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
 

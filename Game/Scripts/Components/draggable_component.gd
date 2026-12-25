@@ -15,6 +15,11 @@ func _physics_process(_delta: float) -> void:
 	if interactable == true and Input.is_action_pressed("left_click") and draggable == true:
 		parent_node.position = get_global_mouse_position()# - offset
 		parent_node.set_collision_layer_value(4, false)
+		
+		if parent_node.has_node("ActivateSpringArea"):
+			parent_node.get_node("ActivateSpringArea").set_collision_layer_value(4, false)
+		else:
+			return
 
 func reset_position() -> void:
 	parent_node.global_position = spawn_position
@@ -32,5 +37,9 @@ func _on_box_mouse_exited() -> void:
 	draggable = false
 	#interactable = false
 	parent_node.set_collision_layer_value(4, true)
+	if parent_node.has_node("ActivateSpringArea"):
+		parent_node.get_node("ActivateSpringArea").set_collision_layer_value(4, true)
+	else:
+		return
 	for sprite in texture:
 		sprite.self_modulate = Color(1.0, 1.0, 1.0)

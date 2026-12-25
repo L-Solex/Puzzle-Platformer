@@ -5,10 +5,14 @@ extends CharacterBody2D
 @export var dmg_sfx: AudioStreamPlayer
 @export var death_sfx: AudioStreamPlayer
 
-var player_health: int
+@export var player_health: int = 3
 var can_take_dmg: bool = true
 var spawn_position: Vector2
-var player_lives: int
+@export var player_lives: int = 3
+
+var inventory: Dictionary[String, int] = {
+	"coins": 0
+}
 
 signal change_player_lives(lives_count: int)
 
@@ -49,6 +53,10 @@ func take_damage(dmg_amt: int):
 	dmg_sfx.play()
 	if player_health <= 0:
 		die()
+		
+func increase_coin_counter() -> void:
+	inventory["coins"] += 1
+	GlobalSignals.play_coin_sfx.emit()
 	
 func _on_death_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemy") and can_take_dmg == true:

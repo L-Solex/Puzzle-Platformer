@@ -62,7 +62,6 @@ metadata/_custom_type_script = "uid://7d6ygy4vxpe0"
 
 [node name="BtnActivationComp" type="Node2D" parent="Components" unique_id=236117333 node_paths=PackedStringArray("root", "sprite", "item_sprite_comp", "activate_sfx", "deactivate_sfx")]
 script = ExtResource("5_onodw")
-needs_constant_pressure = true
 root = NodePath("../..")
 sprite = NodePath("../../AnimatedSprite2D")
 item_sprite_comp = NodePath("../ItemSpriteComp")

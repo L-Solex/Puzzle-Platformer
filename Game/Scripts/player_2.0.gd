@@ -15,6 +15,7 @@ var inventory: Dictionary[String, int] = {
 }
 
 signal change_player_lives(lives_count: int)
+signal change_player_health(current_health: int)
 
 func _ready() -> void:
 	player_health = GlobalSignals.player_health
@@ -51,6 +52,7 @@ func die():
 func take_damage(dmg_amt: int):
 	player_health -= dmg_amt
 	dmg_sfx.play()
+	change_player_health.emit(player_health)
 	if player_health <= 0:
 		die()
 		

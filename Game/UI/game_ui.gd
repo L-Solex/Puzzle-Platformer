@@ -3,6 +3,7 @@ extends Control
 @export var lives_count_icon: TextureRect
 @export var player: CharacterBody2D
 @export var health_icons: Array[TextureRect]
+@onready var keys_container: HBoxContainer = %KeysContainer
 
 const hud_lives_icons: Dictionary[int, CompressedTexture2D] = {
 	0: preload("uid://b4qe0nm1i53dt"),
@@ -16,10 +17,18 @@ const heart_icons: Dictionary[String, CompressedTexture2D] = {
 	"EmptyHeart": preload("uid://sw7ir1eu3044")
 }
 
+const key_icons: Dictionary[String, CompressedTexture2D] = {
+	"Red": preload("uid://b75j72ptuedgy"),
+	"Blue": preload("uid://bujhp8a30223l"),
+	"Green": preload("uid://dssublkt4wpx5"),
+	"Yellow": preload("uid://cktq8oj3hm7e4")
+}
+
 func _ready() -> void:
 	lives_count_icon.texture = hud_lives_icons[GlobalSignals.player_lives]
 	player.change_player_lives.connect(change_lives_icon)
 	player.change_player_health.connect(change_health_icons)
+	GlobalSignals.update_inventory_ui.connect(update_inventory_ui)
 	
 	# Ensures all hearts are full to start
 	for icon in health_icons:
@@ -43,4 +52,16 @@ func change_health_icons(health_amt: int) -> void:
 			health_icons[health_amt].texture = heart_icons["EmptyHeart"]
 		1:
 			health_icons[health_amt].texture = heart_icons["EmptyHeart"]
+	pass
+
+func update_inventory_ui(color_name: String) -> void:
+	var key_icon = TextureRect.new()
+	#key_icon.texture = key_icons[color_name]
+	key_icon.texture = key_icons.get(color_name)
+	key_icon.name = color_name + "Key"
+	keys_container.add_child(key_icon)
+	pass
+	
+# TODO
+func remove_key_ui(color_name: String) -> void:
 	pass

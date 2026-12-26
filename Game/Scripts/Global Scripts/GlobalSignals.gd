@@ -10,3 +10,5 @@ signal decrease_health
 signal increase_health
 signal button_activated
 signal button_deactivated
+
+signal update_inventory_ui

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d1jeoirjjqb5g"]
+
+[ext_resource type="Script" uid="uid://15770u27ok44" path="res://Game/Scripts/Components/key_component.gd" id="1_3kac1"]
+[ext_resource type="Texture2D" uid="uid://b5ybx1uxjtjh2" path="res://Files/Sprites/Tiles/Default/key_red.png" id="1_48byy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4vt6n"]
+radius = 32.0
+
+[node name="RedKey" type="Node2D" unique_id=921048471]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1124305708]
+texture_filter = 1
+texture = ExtResource("1_48byy")
+
+[node name="CollectionArea" type="Area2D" parent="." unique_id=977315737]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea" unique_id=1074208068]
+shape = SubResource("CircleShape2D_4vt6n")
+
+[node name="Components" type="Node2D" parent="." unique_id=1873575072]
+
+[node name="KeyComponent" type="Node2D" parent="Components" unique_id=1011688394 node_paths=PackedStringArray("parent_node")]
+script = ExtResource("1_3kac1")
+key_color = "Red"
+parent_node = NodePath("../..")
+metadata/_custom_type_script = "uid://15770u27ok44"
+
+[connection signal="body_entered" from="CollectionArea" to="Components/KeyComponent" method="collect_key"]

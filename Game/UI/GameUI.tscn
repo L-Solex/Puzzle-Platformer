@@ -5,8 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cev2gqtplnhlu" path="res://Files/Sprites/Tiles/Default/hud_character_multiply.png" id="2_pmghy"]
 [ext_resource type="Texture2D" uid="uid://dq6llmmni3n5w" path="res://Files/Sprites/Tiles/Default/hud_character_3.png" id="3_m2t0n"]
 [ext_resource type="Texture2D" uid="uid://rehqgffp1j8q" path="res://Files/Sprites/Tiles/Default/hud_heart.png" id="5_hncn2"]
-
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_pln7h"]
+[ext_resource type="Texture2D" uid="uid://b75j72ptuedgy" path="res://Files/Sprites/Tiles/Default/hud_key_red.png" id="6_tnnie"]
 
 [node name="GameUI" type="Control" unique_id=340365841 node_paths=PackedStringArray("lives_count_icon", "health_icons")]
 layout_mode = 3
@@ -19,16 +18,6 @@ mouse_filter = 2
 script = ExtResource("1_m2t0n")
 lives_count_icon = NodePath("HealthUI/VBoxContainer/LivesContainer/LivesNumber")
 health_icons = [NodePath("HealthUI/VBoxContainer/HeartsContainer/Heart1"), NodePath("HealthUI/VBoxContainer/HeartsContainer/Heart2"), NodePath("HealthUI/VBoxContainer/HeartsContainer/Heart3")]
-
-[node name="GridContainer" type="GridContainer" parent="." unique_id=181164746]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-columns = 3
-
-[node name="TextureRect" type="TextureRect" parent="GridContainer" unique_id=1375423842]
-layout_mode = 2
-texture = SubResource("AnimatedTexture_pln7h")
 
 [node name="HealthUI" type="Control" parent="." unique_id=1774119123]
 layout_mode = 1
@@ -80,3 +69,46 @@ texture = ExtResource("5_hncn2")
 texture_filter = 1
 layout_mode = 2
 texture = ExtResource("5_hncn2")
+
+[node name="KeysUI" type="Control" parent="." unique_id=207381735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="KeysContainer" type="HBoxContainer" parent="KeysUI" unique_id=577089172]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 192.0
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="RedKey" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=566426925]
+process_mode = 4
+visible = false
+layout_mode = 2
+texture = ExtResource("6_tnnie")
+
+[node name="BlueKey" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=1363407237]
+process_mode = 4
+visible = false
+layout_mode = 2
+texture = ExtResource("6_tnnie")
+
+[node name="RedKey3" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=1040253181]
+process_mode = 4
+visible = false
+layout_mode = 2
+texture = ExtResource("6_tnnie")
+
+[node name="RedKey4" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=717441986]
+process_mode = 4
+visible = false
+layout_mode = 2
+texture = ExtResource("6_tnnie")

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cdrx32erpubqh"]
+
+[ext_resource type="Texture2D" uid="uid://di3no0xljfxj1" path="res://Files/Sprites/Tiles/Default/lock_green.png" id="1_3o60a"]
+[ext_resource type="Texture2D" uid="uid://bwf3a5mgv8yub" path="res://Files/Sprites/Tiles/Default/block_green.png" id="2_xkjdy"]
+[ext_resource type="Script" uid="uid://b5fcwcndpxydn" path="res://Game/Scripts/Components/unlock_comp.gd" id="3_5gjll"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j6seh"]
+size = Vector2(64, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14744"]
+size = Vector2(128, 192)
+
+[node name="LockedGreen" type="StaticBody2D" unique_id=1444374053]
+collision_layer = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1867749680]
+texture = ExtResource("1_3o60a")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=530293681]
+position = Vector2(0, -64)
+texture = ExtResource("2_xkjdy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=606173046]
+position = Vector2(0, 64)
+texture = ExtResource("2_xkjdy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=185000535]
+shape = SubResource("RectangleShape2D_j6seh")
+
+[node name="UnlockArea" type="Area2D" parent="." unique_id=810486692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnlockArea" unique_id=1413107435]
+shape = SubResource("RectangleShape2D_14744")
+
+[node name="Components" type="Node2D" parent="." unique_id=599552757]
+
+[node name="UnlockComponent" type="Node2D" parent="Components" unique_id=29866385 node_paths=PackedStringArray("parent_node")]
+script = ExtResource("3_5gjll")
+parent_node = NodePath("../..")
+key_color = "Green"
+metadata/_custom_type_script = "uid://b5fcwcndpxydn"
+
+[connection signal="body_entered" from="UnlockArea" to="Components/UnlockComponent" method="unlock"]

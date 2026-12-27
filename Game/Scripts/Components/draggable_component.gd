@@ -30,6 +30,7 @@ func _on_box_mouse_entered() -> void:
 	for sprite in texture:
 		sprite.self_modulate = Color(1.353, 1.353, 1.353)
 
+# TODO: FIGURE OUT HOW TO PREVENT SPRING ACTIVATION AREA FROM WORKING WHILE BEING DRAGGED
 func _on_box_mouse_exited() -> void:
 	if Input.is_action_pressed("left_click"):
 		draggable = true

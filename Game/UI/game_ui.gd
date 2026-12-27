@@ -29,6 +29,7 @@ func _ready() -> void:
 	player.change_player_lives.connect(change_lives_icon)
 	player.change_player_health.connect(change_health_icons)
 	GlobalSignals.update_inventory_ui.connect(update_inventory_ui)
+	GlobalSignals.remove_key_ui.connect(remove_key_ui)
 	
 	# Ensures all hearts are full to start
 	for icon in health_icons:
@@ -62,6 +63,7 @@ func update_inventory_ui(color_name: String) -> void:
 	keys_container.add_child(key_icon)
 	pass
 	
-# TODO
 func remove_key_ui(color_name: String) -> void:
+	if keys_container.has_node(color_name + "Key"):
+		keys_container.remove_child(keys_container.get_node(color_name + "Key"))
 	pass

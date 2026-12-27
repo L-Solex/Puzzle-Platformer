@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cev2gqtplnhlu" path="res://Files/Sprites/Tiles/Default/hud_character_multiply.png" id="2_pmghy"]
 [ext_resource type="Texture2D" uid="uid://dq6llmmni3n5w" path="res://Files/Sprites/Tiles/Default/hud_character_3.png" id="3_m2t0n"]
 [ext_resource type="Texture2D" uid="uid://rehqgffp1j8q" path="res://Files/Sprites/Tiles/Default/hud_heart.png" id="5_hncn2"]
-[ext_resource type="Texture2D" uid="uid://b75j72ptuedgy" path="res://Files/Sprites/Tiles/Default/hud_key_red.png" id="6_tnnie"]
 
 [node name="GameUI" type="Control" unique_id=340365841 node_paths=PackedStringArray("lives_count_icon", "health_icons")]
 layout_mode = 3
@@ -88,27 +87,3 @@ anchor_bottom = 1.0
 offset_right = 192.0
 grow_vertical = 0
 theme_override_constants/separation = 0
-
-[node name="RedKey" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=566426925]
-process_mode = 4
-visible = false
-layout_mode = 2
-texture = ExtResource("6_tnnie")
-
-[node name="BlueKey" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=1363407237]
-process_mode = 4
-visible = false
-layout_mode = 2
-texture = ExtResource("6_tnnie")
-
-[node name="RedKey3" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=1040253181]
-process_mode = 4
-visible = false
-layout_mode = 2
-texture = ExtResource("6_tnnie")
-
-[node name="RedKey4" type="TextureRect" parent="KeysUI/KeysContainer" unique_id=717441986]
-process_mode = 4
-visible = false
-layout_mode = 2
-texture = ExtResource("6_tnnie")

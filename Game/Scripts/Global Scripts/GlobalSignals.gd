@@ -12,3 +12,4 @@ signal button_activated
 signal button_deactivated
 
 signal update_inventory_ui
+signal remove_key_ui

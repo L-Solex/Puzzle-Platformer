@@ -5,6 +5,7 @@ extends Control
 
 func _ready() -> void:
 	SceneManager.current_scene = get_tree().current_scene
+	get_tree().paused = false
 
 func play() -> void:
 	#get_tree().change_scene_to_node(next_scene.instantiate())

@@ -7,6 +7,7 @@ var transition
 const scenes: Dictionary[String, PackedScene] = {
 	"MainMenu": preload("uid://c2tj5fqxnf11e"),
 	"LevelSelect": null,
+	"Settings": null,
 	"Level1": null,
 	"Level2": null,
 	"Level3": null,

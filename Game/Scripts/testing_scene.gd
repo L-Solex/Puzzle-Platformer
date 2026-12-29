@@ -5,7 +5,7 @@ extends Node2D
 
 func _ready() -> void:
 	GlobalSignals.play_coin_sfx.connect(coin_sfx.play)
-	#pause_menu.unpause.connect(pause_unpause)
+	pause_menu.unpause.connect(pause_unpause)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

@@ -1,9 +1,68 @@
 [gd_scene format=3 uid="uid://dthoftn54jb"]
 
+[ext_resource type="Script" uid="uid://waif7xhil8i1" path="res://Game/UI/pause_menu.gd" id="1_x65n5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kscif"]
+font_size = 80
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+
 [node name="PauseMenu" type="Control" unique_id=1371636015]
+process_mode = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_x65n5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=193437638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=810677807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=206289669]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_kscif")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=850061868]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Resume" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=395562995]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Resume
+"
+
+[node name="ReturnMenu" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1547674587]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Return To Menu"
+
+[node name="Quit" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=448943868]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Quit
+"
+
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/ReturnMenu" to="." method="_on_return_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

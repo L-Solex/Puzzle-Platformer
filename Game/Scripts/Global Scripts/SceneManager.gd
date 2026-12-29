@@ -1,8 +1,16 @@
 extends Node
 
-var current_scene
-var previous_scene
+var current_scene: Node
+var previous_scene: Node
 var transition
 
-func change_scene(current_scene):
+func _ready() -> void:
+	# NOTE: DO NOT DO THIS
+	#current_scene = get_tree().current_scene
+	pass
+
+func change_scene(next_scene: Node):
+	previous_scene = current_scene
+	current_scene = next_scene
+	get_tree().change_scene_to_node(next_scene)
 	pass

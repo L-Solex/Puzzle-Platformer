@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bqaeb73km0rw3"]
+
+[ext_resource type="Texture2D" uid="uid://m4qryy6dhqvu" path="res://Files/Sample B.png" id="1_dlepp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wibh8"]
+font_size = 80
+outline_size = 30
+outline_color = Color(0, 0, 0, 1)
+
+[node name="LevelSelect" type="Control" unique_id=1228570174]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=409231867]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1538913875]
+layout_mode = 2
+texture = ExtResource("1_dlepp")
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1659665895]
+layout_mode = 2
+color = Color(0, 0, 0, 0.50980395)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=721120614]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=521809525]
+layout_mode = 2
+text = "Levels"
+label_settings = SubResource("LabelSettings_wibh8")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1995082090]
+layout_mode = 2
+alignment = 1
+
+[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1703763637]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "1"
+
+[node name="Level2" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1241991734]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "2"
+
+[node name="Level3" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=214313630]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "3"
+
+[node name="Level4" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1145128866]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "4"

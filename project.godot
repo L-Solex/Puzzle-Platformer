@@ -20,6 +20,7 @@ config/icon="res://Files/icon.svg"
 GlobalSignals="*uid://dwiycuyubyjyj"
 SceneManager="*uid://c8vp33kxx833e"
 GlobalInputs="*uid://dma8pju6rplwf"
+LevelManager="*uid://darj8rm5ykcjh"
 
 [global_group]
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://7hoef8ef5010" path="res://Files/Sample A.png" id="1_lss2e"]
 [ext_resource type="Script" uid="uid://c2cw6xwmyl5xn" path="res://Game/UI/main_menu.gd" id="1_qbb1v"]
-[ext_resource type="PackedScene" uid="uid://cc36lb50b13sl" path="res://Game/Scenes/testing_scene.tscn" id="2_pln7h"]
 
 [node name="MainMenu" type="Control" unique_id=1407483129]
 layout_mode = 3
@@ -12,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qbb1v")
-next_scene = ExtResource("2_pln7h")
+next_scene = "TestScene"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=637229594]
 layout_mode = 1

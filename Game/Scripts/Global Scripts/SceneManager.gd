@@ -13,4 +13,7 @@ func change_scene(next_scene: Node):
 	previous_scene = current_scene
 	current_scene = next_scene
 	get_tree().change_scene_to_node(next_scene)
+	
+	print_debug("Current scene: " + current_scene.name)
+	print_debug("Previous scene: " + previous_scene.name)
 	pass

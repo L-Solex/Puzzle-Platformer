@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://bj2s1gwtbvdlr" path="res://Game/Scenes/Spring.tscn" id="17_lylsp"]
 [ext_resource type="PackedScene" uid="uid://dpgamo5igpo5o" path="res://Game/UI/GameUI.tscn" id="18_yf7hh"]
 [ext_resource type="PackedScene" uid="uid://c2m65fhna51gc" path="res://Game/Scenes/Keys & Locks/LockedBlue.tscn" id="20_e211e"]
+[ext_resource type="PackedScene" uid="uid://dthoftn54jb" path="res://Game/UI/PauseMenu.tscn" id="20_kscif"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4yq3m"]
 texture = ExtResource("2_4yq3m")
@@ -566,9 +567,10 @@ size = Vector2(5516, 48)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bhunq"]
 
-[node name="Test" type="Node2D" unique_id=1797517126 node_paths=PackedStringArray("coin_sfx")]
+[node name="Test" type="Node2D" unique_id=1797517126 node_paths=PackedStringArray("coin_sfx", "pause_menu")]
 script = ExtResource("1_bfgj4")
 coin_sfx = NodePath("Sounds/CoinSFX")
+pause_menu = NodePath("CanvasLayer/PauseMenu")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=987597919]
 position = Vector2(0, -120)
@@ -669,6 +671,9 @@ trigger_node = NodePath("../../../Button")
 
 [node name="GameUI" parent="CanvasLayer" unique_id=340365841 node_paths=PackedStringArray("player") instance=ExtResource("18_yf7hh")]
 player = NodePath("../../Player")
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=632930485 instance=ExtResource("20_kscif")]
+process_mode = 2
 
 [node name="LockedBlue" parent="." unique_id=1444374053 instance=ExtResource("20_e211e")]
 position = Vector2(3800, 400)

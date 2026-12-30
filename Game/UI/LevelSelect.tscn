@@ -1,19 +1,22 @@
 [gd_scene format=3 uid="uid://bqaeb73km0rw3"]
 
 [ext_resource type="Texture2D" uid="uid://m4qryy6dhqvu" path="res://Files/Sample B.png" id="1_dlepp"]
+[ext_resource type="Script" uid="uid://4lb0k2clrs1d" path="res://Game/UI/level_select.gd" id="1_wibh8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_wibh8"]
 font_size = 80
 outline_size = 30
 outline_color = Color(0, 0, 0, 1)
 
-[node name="LevelSelect" type="Control" unique_id=1228570174]
+[node name="LevelSelect" type="Control" unique_id=1228570174 node_paths=PackedStringArray("level_buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wibh8")
+level_buttons = [NodePath("MarginContainer/VBoxContainer/HBoxContainer/Level1"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Level2"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Level3"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Level4")]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1538913875]
 layout_mode = 1
@@ -84,3 +87,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 50
 text = "4"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Level1" to="." method="level_one"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Level2" to="." method="level_two"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Level3" to="." method="level_three"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Level4" to="." method="level_four"]

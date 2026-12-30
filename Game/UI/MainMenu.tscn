@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qbb1v")
-next_scene = "TestScene"
+next_scene = "LevelSelect"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=637229594]
 layout_mode = 1

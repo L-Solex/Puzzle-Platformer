@@ -49,10 +49,11 @@ shape = SubResource("RectangleShape2D_ppjdf")
 
 [node name="Components" type="Node2D" parent="." unique_id=1244446511]
 
-[node name="DraggableComponent" type="Node2D" parent="Components" unique_id=460672540 node_paths=PackedStringArray("parent_node", "texture")]
+[node name="DraggableComponent" type="Node2D" parent="Components" unique_id=460672540 node_paths=PackedStringArray("parent_node", "texture", "spring_area")]
 script = ExtResource("2_cs1wf")
 parent_node = NodePath("../..")
 texture = [NodePath("../../AnimatedSprite2D")]
+spring_area = NodePath("../../ActivateSpringArea")
 metadata/_custom_type_script = "uid://cqv0ylxsfekvm"
 
 [node name="DraggableArea" type="Area2D" parent="Components/DraggableComponent" unique_id=349982805]

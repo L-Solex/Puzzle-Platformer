@@ -5,6 +5,8 @@ class_name DraggableComponent extends Node2D
 @export var rotatable: bool = false
 @export var rotation_speed: float = 3.0
 
+@export var spring_area: Area2D
+
 @export var interactable: bool = true
 var draggable: bool = false
 var offset: Vector2
@@ -22,10 +24,10 @@ func _physics_process(_delta: float) -> void:
 			var rotation_dir: float = Input.get_axis("rotate_left", "interact")
 			parent_node.angular_velocity = rotation_dir * rotation_speed
 		#
-		#if parent_node.has_node("ActivateSpringArea"):
-		#	parent_node.get_node("ActivateSpringArea").set_collision_layer_value(4, false)
-		#else:
-		#	return
+		if spring_area != null:
+			spring_area.process_mode = Node.PROCESS_MODE_DISABLED
+		else:
+			return
 
 func reset_position() -> void:
 	parent_node.global_position = spawn_position
@@ -47,7 +49,7 @@ func _on_box_mouse_exited() -> void:
 	for sprite in texture:
 		sprite.self_modulate = Color(1.0, 1.0, 1.0)
 	#	
-	#if parent_node.has_node("ActivateSpringArea"):
-	#	parent_node.get_node("ActivateSpringArea").set_collision_layer_value(4, true)
-	#else:
-	#	return
+	if spring_area != null:
+		spring_area.process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		return

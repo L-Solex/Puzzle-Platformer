@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://caasdx0ok3f6t"]
+
+[ext_resource type="Texture2D" uid="uid://c7ragcxay88jx" path="res://Files/Sprites/Tiles/Default/block_planks.png" id="1_0xsr3"]
+[ext_resource type="Script" uid="uid://78ytnhuksj" path="res://Game/Scripts/box.gd" id="1_545md"]
+[ext_resource type="Script" uid="uid://cqv0ylxsfekvm" path="res://Game/Scripts/Components/draggable_component.gd" id="2_7nw5q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nw5q"]
+size = Vector2(64, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_545md"]
+size = Vector2(64, 192)
+
+[node name="LongBox" type="RigidBody2D" unique_id=1362159537]
+collision_layer = 8
+collision_mask = 12
+gravity_scale = 0.5
+script = ExtResource("1_545md")
+
+[node name="Sprites" type="Node2D" parent="." unique_id=2079880440]
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprites" unique_id=144759575]
+texture = ExtResource("1_0xsr3")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprites" unique_id=1580144087]
+position = Vector2(0, -64)
+texture = ExtResource("1_0xsr3")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprites" unique_id=910838376]
+position = Vector2(0, 64)
+texture = ExtResource("1_0xsr3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=220782694]
+shape = SubResource("RectangleShape2D_7nw5q")
+
+[node name="Components" type="Node2D" parent="." unique_id=402242345]
+
+[node name="DraggableComponent" type="Node2D" parent="Components" unique_id=928169204 node_paths=PackedStringArray("parent_node", "texture")]
+unique_name_in_owner = true
+script = ExtResource("2_7nw5q")
+parent_node = NodePath("../..")
+texture = [NodePath("../../Sprites/Sprite2D"), NodePath("../../Sprites/Sprite2D2"), NodePath("../../Sprites/Sprite2D3")]
+rotatable = true
+metadata/_custom_type_script = "uid://cqv0ylxsfekvm"
+
+[node name="DraggableArea" type="Area2D" parent="Components/DraggableComponent" unique_id=925156388]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/DraggableComponent/DraggableArea" unique_id=2140415110]
+shape = SubResource("RectangleShape2D_545md")
+
+[connection signal="mouse_entered" from="Components/DraggableComponent/DraggableArea" to="Components/DraggableComponent" method="_on_box_mouse_entered"]
+[connection signal="mouse_exited" from="Components/DraggableComponent/DraggableArea" to="Components/DraggableComponent" method="_on_box_mouse_exited"]

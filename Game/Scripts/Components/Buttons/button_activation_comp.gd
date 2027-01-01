@@ -23,6 +23,8 @@ func activate_button(body: Node2D):
 			item_sprite_comp.set_sprite()
 			#GlobalSignals.button_activated.emit()
 			activate_sfx.play()
+			await activate_sfx.finished
+			activate_sfx.process_mode = Node.PROCESS_MODE_DISABLED
 			button_activated.emit()
 
 func deactivate_button(body: Node2D):
@@ -31,4 +33,5 @@ func deactivate_button(body: Node2D):
 			activated = false
 			item_sprite_comp.reset_sprite()
 			deactivate_sfx.play()
+			activate_sfx.process_mode = Node.PROCESS_MODE_INHERIT
 			button_deactivated.emit()

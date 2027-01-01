@@ -10,7 +10,7 @@ size = Vector2(64, 192)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_545md"]
 size = Vector2(64, 192)
 
-[node name="LongBox" type="RigidBody2D" unique_id=1362159537]
+[node name="LongBox" type="RigidBody2D" unique_id=1362159537 groups=["Draggable"]]
 collision_layer = 8
 collision_mask = 12
 gravity_scale = 0.5

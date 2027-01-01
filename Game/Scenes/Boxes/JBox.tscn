@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dyyu3xt071spx"]
 
+[ext_resource type="Script" uid="uid://78ytnhuksj" path="res://Game/Scripts/box.gd" id="1_1h03c"]
 [ext_resource type="Texture2D" uid="uid://bwsfbd1unhd1l" path="res://Files/Sprites/Tiles/Default/block_plank.png" id="1_i6aeu"]
 [ext_resource type="Script" uid="uid://cqv0ylxsfekvm" path="res://Game/Scripts/Components/draggable_component.gd" id="2_ibn8v"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ibn8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(64, 128)
@@ -20,8 +19,8 @@ size = Vector2(128, 64)
 [node name="JBox" type="RigidBody2D" unique_id=86726711 groups=["Draggable"]]
 collision_layer = 8
 collision_mask = 12
-physics_material_override = SubResource("PhysicsMaterial_ibn8v")
 gravity_scale = 0.5
+script = ExtResource("1_1h03c")
 
 [node name="Sprite" type="Node2D" parent="." unique_id=1652863505]
 

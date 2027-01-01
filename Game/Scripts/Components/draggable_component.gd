@@ -2,6 +2,8 @@ class_name DraggableComponent extends Node2D
 
 @export var parent_node: Node2D
 @export var texture: Array[Node2D]
+@export var rotatable: bool = false
+@export var rotation_speed: float = 3.0
 
 @export var interactable: bool = true
 var draggable: bool = false
@@ -15,6 +17,10 @@ func _physics_process(_delta: float) -> void:
 	if interactable == true and Input.is_action_pressed("left_click") and draggable == true:
 		parent_node.position = get_global_mouse_position()# - offset
 		parent_node.set_collision_layer_value(4, false)
+		
+		if rotatable == true:
+			var rotation_dir: float = Input.get_axis("rotate_left", "interact")
+			parent_node.angular_velocity = rotation_dir * rotation_speed
 		#
 		#if parent_node.has_node("ActivateSpringArea"):
 		#	parent_node.get_node("ActivateSpringArea").set_collision_layer_value(4, false)

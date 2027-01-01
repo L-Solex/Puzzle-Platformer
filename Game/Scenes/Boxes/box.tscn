@@ -17,7 +17,6 @@ collision_mask = 12
 input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_mix3s")
 gravity_scale = 0.5
-lock_rotation = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1572515967]
 texture = ExtResource("1_fna86")
@@ -32,6 +31,7 @@ unique_name_in_owner = true
 script = ExtResource("2_o40hd")
 parent_node = NodePath("../..")
 texture = [NodePath("../../Sprite2D")]
+rotatable = true
 
 [node name="DraggableArea" type="Area2D" parent="Components/Draggable_Component" unique_id=560950562]
 

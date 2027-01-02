@@ -50,7 +50,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(64, 128)
+size = Vector2(64, 120)
 
 [node name="CheckpointFlag" type="Node2D" unique_id=1365089801]
 
@@ -61,16 +61,18 @@ autoplay = "CheckpointBefore"
 frame_progress = 0.28861305
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=494805185]
-position = Vector2(0, 64)
+position = Vector2(0, 56)
 rotation = -3.1415925
 texture = ExtResource("7_jad3c")
 flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 8, 64, 56)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=711937022]
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1933053690]
-position = Vector2(0, 32)
+position = Vector2(0, 28)
 shape = SubResource("RectangleShape2D_riqys")
 
 [node name="Components" type="Node2D" parent="." unique_id=17433328]

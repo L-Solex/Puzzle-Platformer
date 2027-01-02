@@ -12,7 +12,7 @@ const scenes: Dictionary[String, PackedScene] = {
 	"Level2": null,
 	"Level3": null,
 	"Level4": null,
-	"TestScene": preload("uid://cc36lb50b13sl")
+	"TestScene": preload("uid://bfmeietn1yeji")
 }
 
 func _ready() -> void:

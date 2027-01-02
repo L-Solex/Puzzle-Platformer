@@ -22,6 +22,10 @@ SceneManager="*uid://c8vp33kxx833e"
 GlobalInputs="*uid://dma8pju6rplwf"
 LevelManager="*uid://darj8rm5ykcjh"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [global_group]
 
 Enemy=""

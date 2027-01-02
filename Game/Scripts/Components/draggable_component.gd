@@ -28,6 +28,8 @@ func _physics_process(_delta: float) -> void:
 			spring_area.process_mode = Node.PROCESS_MODE_DISABLED
 		else:
 			return
+	else:
+		return
 
 func reset_position() -> void:
 	parent_node.global_position = spawn_position
@@ -38,7 +40,6 @@ func _on_box_mouse_entered() -> void:
 	for sprite in texture:
 		sprite.self_modulate = Color(1.353, 1.353, 1.353)
 
-# TODO: FIGURE OUT HOW TO PREVENT SPRING ACTIVATION AREA FROM WORKING WHILE BEING DRAGGED
 func _on_box_mouse_exited() -> void:
 	if Input.is_action_pressed("left_click"):
 		draggable = true
